@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Vídeos</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f6f6f6;
+      padding: 30px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #007BFF;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    #load {
+      text-align: center;
+      margin: 20px;
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center;">📺 Lista de Vídeos</h2>
+  <div id="load">Carregando vídeos...</div>
+
+  <table id="tabela-videos" style="display:none;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>URL</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    $(document).ready(function() {
+      // 🔗 URL da sua API (ajuste conforme o IP/porta da máquina)
+      const apiUrl = "http://127.0.0.1:8000/videos";
+
+      $.ajax({
+        url: apiUrl,
+        method: "GET",
+        dataType: "json",
+        success: function(response) {
+          $("#load").hide();
+          const videos = response.videos;
+
+          if (videos && videos.length > 0) {
+            videos.forEach(v => {
+              const linha = `
+                <tr>
+                  <td>${v.id}</td>
+                  <td>${v.nome}</td>
+                  <td><a href="${v.url}" target="_blank">${v.url}</a></td>
+                  <td>${v.status ? "Ativo" : "Inativo"}</td>
+                </tr>`;
+              $("#tabela-videos tbody").append(linha);
+            });
+            $("#tabela-videos").show();
+          } else {
+            $("#load").text("Nenhum vídeo encontrado.");
+          }
+        },
+        error: function(xhr) {
+          $("#load").text("Erro ao conectar com a API: " + xhr.statusText);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

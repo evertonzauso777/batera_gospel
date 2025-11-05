@@ -1,0 +1,27 @@
+# bata_re_gospel
+
+Projeto simples para listar vídeos via uma API e exibir em uma página web estática.
+
+## Visão geral
+A interface em [index.html](index.html) consome a rota `/videos` (espera-se `http://127.0.0.1:8000/videos`) para obter a lista de vídeos e exibi‑los em uma tabela. O backend esperado fica em [main.py](main.py).
+
+## Como rodar (exemplo)
+1. Instale dependências:
+   ```sh
+   pip install -r requirements.txt
+   ```
+2. Rode o servidor:
+   ```sh
+   uvicorn main:app --reload
+   ```
+3. Acesse a interface:
+   Abra `index.html` em um navegador web.
+
+## Estrutura de pastas
+Arquivos no workspace:
+- [.env](.env)
+- [.gitignore](.gitignore)
+- [index.html](index.html)
+- [main.py](main.py)
+- [README](README)
+- [requirements.txt](requirements.txt)
